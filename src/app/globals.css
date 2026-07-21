@@ -2,25 +2,109 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f1b2d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+
+  --color-navy-50: #f2f6fa;
+  --color-navy-100: #e2eaf3;
+  --color-navy-200: #c3d6e8;
+  --color-navy-300: #94b7d5;
+  --color-navy-400: #5e8fbb;
+  --color-navy-500: #3b6fa0;
+  --color-navy-600: #2a5584;
+  --color-navy-700: #23446b;
+  --color-navy-800: #1a3352;
+  --color-navy-900: #0f1e38;
+  --color-navy-950: #0a1526;
+
+  --color-brand-50: #faf3e3;
+  --color-brand-100: #f3e4c0;
+  --color-brand-200: #e8cc8a;
+  --color-brand-300: #dab05c;
+  --color-brand-400: #c6963c;
+  --color-brand-500: #b07e28;
+  --color-brand-600: #8f651e;
+  --color-brand-700: #6e4d17;
+  --color-brand-800: #573d12;
+  --color-brand-900: #47320f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0a1526;
+    --foreground: #eef2f7;
   }
+}
+
+* {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-3%, 4%) scale(1.06); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, -5%) scale(1.08); }
+}
+
+.animate-float-a {
+  animation: float-a 16s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-b 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-a,
+  .animate-float-b {
+    animation: none;
+  }
+}
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee-left 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
